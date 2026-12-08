@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+:root{
+  box-sizing: border-box;
+  background: #0e0e0e;
+}
