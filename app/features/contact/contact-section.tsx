@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { siteConfig } from "../../lib/constants";

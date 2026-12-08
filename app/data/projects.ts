@@ -18,7 +18,7 @@ export const projects: Project[] = [
       "A skill-development platform designed to help learners organize learning paths, develop technical skills, and track their learning progress.",
     technologies: ["React", "TypeScript", "Node.js"],
     status: "In progress",
-    link: "",
+    link: ``,
   },
   {
     number: "02",
@@ -28,7 +28,7 @@ export const projects: Project[] = [
       "An administration dashboard for managing puja services, bookings, devotees, payments, and operational activities.",
     technologies: ["React", "TypeScript", "Express", "MongoDB","Admin Base Authentication","Firebase Authentication"],
     status: "Developed",
-    link: "https://pujadashboardfrontend.vercel.app/",
+    link: `${process.env.NEXT_PUBLIC_PUJA_DASHBOARD}`,
   },
   {
     number: "03",
@@ -38,7 +38,7 @@ export const projects: Project[] = [
       "A personal diary application designed to provide users with a private space to write, organize, and manage their personal thoughts and daily entries.",
     technologies: ["EJS", "ExpressJs", "NodeJs", "MongoDB","Authentication"],
     status: "Developed",
-    link: "https://my-diary-yk2r.onrender.com",
+    link: `${process.env.NEXT_PUBLIC_MY_PRIVATE_DIARY}`,
   },
 
   {
@@ -49,7 +49,7 @@ export const projects: Project[] = [
       "A link management platform that allows users to organize, manage, and share multiple links through a centralized and accessible interface.",
     technologies: ["NextJs", "tailwind css","MongoDB"],
     status: "Developed",
-    link: "https://bittree-ki9s.onrender.com",
+    link: `${process.env.NEXT_PUBLIC_BITTREE}`,
   },
   {
     number: "05",
@@ -59,6 +59,6 @@ export const projects: Project[] = [
       "A productivity application that helps developers maintain consistency in data structures and algorithms practice through reminders and streak tracking.",
     technologies: ["NextJs", "tailwind css","MongoDB","Monaco Code Editor","Authentication","NextAuth"],
     status: "Developed",
-    link: "https://smart-dsa-reminder-and-streak-tracker-fyt3.onrender.com",
+    link: `${process.env.NEXT_PUBLIC_SMART_DSA_REMINDER_AND_STREAK_TRACKER}`,
   },
 ];

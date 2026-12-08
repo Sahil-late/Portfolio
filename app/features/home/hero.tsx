@@ -23,12 +23,12 @@ export function Hero() {
         <span className="text-accent">Developer.</span>
       </h1>
 
-      <div className="mt-10 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+      <div className="mt-10 flex flex-col justify-between gap-8 md:flex-row  md:items-end">
         <p className="max-w-md text-lg leading-relaxed text-muted">
           {siteConfig.tagline}
         </p>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 ">
           <Link
             href="#work"
             className="flex items-center gap-3 rounded-full bg-accent px-6 py-4 font-semibold text-black transition-transform hover:scale-105"

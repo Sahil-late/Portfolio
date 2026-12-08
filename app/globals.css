@@ -23,6 +23,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 3rem;
+  scrollbar-width: none;
 }
 
 body {
@@ -68,8 +69,4 @@ button,
   html {
     scroll-behavior: auto;
   }
-}
-
-.no-scrollbar{
-  scrollbar-width: none;
 }
