@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
@@ -15,6 +14,9 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "Sahil Late | Full-Stack Developer",
+  icons: {
+    icon: "icon.svg"
+  },
   description:
     "Portfolio of Sahil Late — Full-Stack Developer building digital experiences with code and creativity.",
   openGraph: {
