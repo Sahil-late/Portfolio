@@ -11,8 +11,7 @@ export default function HomePage() {
       <Navbar />
       <main>
         <Hero />
-
-        <div id="about" className="container-width border-t border-white/10 py-24">
+        <div id="about" className="container-width border-t border-white/10 py-16 sm:py-20">
           <p className="mb-4 text-xs uppercase tracking-[0.25em] text-accent">
             A little about me
           </p>
@@ -21,7 +20,6 @@ export default function HomePage() {
             technologies and building experiences that solve real problems.
           </h2>
         </div>
-
         <ProjectGrid />
         <ContactSection />
       </main>

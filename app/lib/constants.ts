@@ -1,8 +1,10 @@
 export const siteConfig = {
-  name: "Sahil Late",
-  role: "Full-Stack Developer",
-  tagline: "Building digital experiences with code and creativity.",
-  github: "https://github.com/Sahil-late",
-  linkedin: "https://linkedin.com/in/Sahil-late-7a9639403",
+  name: process.env.NEXT_PUBLIC_NAME!,
+  role: process.env.NEXT_PUBLIC_ROLE!,
+  tagline: process.env.NEXT_PUBLIC_TAGLINE!,
+  github: process.env.NEXT_PUBLIC_GITHUB_URL!,
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL!,
+  email: process.env.NEXT_PUBLIC_EMAIL!,
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_URL!,
   accent: "#C5F467",
 };

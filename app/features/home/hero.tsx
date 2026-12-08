@@ -5,8 +5,8 @@ import { siteConfig } from "../../lib/constants";
 
 export function Hero() {
   return (
-    <section className="container-width flex min-h-[650px] flex-col justify-center py-28">
-      <div className="mb-8 flex items-center gap-3">
+    <section className="container-width flex min-h-[560px] flex-col justify-center py-16 sm:min-h-[620px] sm:py-20">
+      <div className="mb-6 flex items-center gap-3">
         <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-accent" />
         <span className="text-xs uppercase tracking-[0.25em] text-muted">
           Available for opportunities
@@ -45,7 +45,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="mt-24 flex items-center gap-3 text-xs uppercase tracking-widest text-muted">
+      <div className="mt-12 flex items-center gap-3 text-xs uppercase tracking-widest text-muted sm:mt-16">
         <ArrowDown size={16} />
         Scroll to explore
       </div>
