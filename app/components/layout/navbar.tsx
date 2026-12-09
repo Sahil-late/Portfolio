@@ -1,14 +1,13 @@
 'use client';
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { siteConfig } from "../../lib/constants";
 
 const navLinks = [
-    { label: "Work", href: "#work", id: "work" },
-    { label: "About", href: "#about", id: "about" },
-    { label: "Contact", href: "#contact", id: "contact" },
+    { label: "Work", id: "work" },
+    { label: "About", id: "about" },
+    { label: "Contact", id: "contact" },
 ];
 
 export function Navbar() {
@@ -17,44 +16,39 @@ export function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
 
     useEffect(() => {
+        const sections = navLinks
+            .map((link) => document.getElementById(link.id))
+            .filter((section): section is HTMLElement => section !== null);
+
         const handleScroll = () => {
             setScrolled(window.scrollY > 16);
-        };
 
+            const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+            const activeSection = sections
+                .filter((section) => section.getBoundingClientRect().top <= headerHeight)
+                .sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top)[0];
+
+            setActiveSection((current) => current === activeSection?.id ? current : activeSection?.id ?? "");
+        };
         handleScroll();
         window.addEventListener("scroll", handleScroll, { passive: true });
-        return () => window.removeEventListener("scroll", handleScroll);
+        window.addEventListener("resize", handleScroll);
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+            window.removeEventListener("resize", handleScroll);
+        };
     }, []);
 
-    useEffect(() => {
-        const sectionIds = navLinks.map((link) => link.id);
-        const elements = sectionIds
-            .map((id) => document.getElementById(id))
-            .filter((el): el is HTMLElement => el !== null);
+    const scrollToSection = (id: string | null) => {
+        const section = id ? document.getElementById(id) : null;
+        const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
 
-        if (elements.length === 0) return;
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                const visible = entries
-                    .filter((entry) => entry.isIntersecting)
-                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-                if (visible.length > 0) {
-                    setActiveSection(visible[0].target.id);
-                }
-            },
-            {
-                rootMargin: "-25% 0px -55% 0px",
-                threshold: [0.1, 0.3, 0.6],
-            }
-        );
-
-        elements.forEach((el) => observer.observe(el));
-        return () => observer.disconnect();
-    }, []);
-
-    const handleLinkClick = (id: string) => {
-        setActiveSection(id);
+        window.scrollTo({
+            top: section
+                ? window.scrollY + section.getBoundingClientRect().top - headerHeight
+                : 0,
+            behavior: "smooth",
+        });
         setMobileOpen(false);
     };
 
@@ -69,13 +63,10 @@ export function Navbar() {
                         }`}
                 >
                     {/* Brand */}
-                    <Link
-                        href="/"
-                        onClick={() => {
-                            setActiveSection("");
-                            setMobileOpen(false);
-                        }}
-                        className="group flex items-center gap-3 rounded-full pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5F467]/70"
+                    <button
+                        type="button"
+                        onClick={() => scrollToSection(null)}
+                        className="group flex items-center gap-3 rounded-full border-0 bg-transparent pr-2 text-left font-[inherit] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5F467]/70"
                     >
                         <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-white/5 transition-all duration-300 group-hover:scale-105 group-hover:border-[#C5F467]/70 group-hover:shadow-[0_0_16px_rgba(197,244,103,0.28)]">
                             <Image
@@ -96,20 +87,20 @@ export function Navbar() {
                                 {siteConfig.role}
                             </span>
                         </div>
-                    </Link>
+                    </button>
 
                     {/* Desktop Navigation Pill */}
                     <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 md:flex">
                         {navLinks.map((link) => {
                             const isActive = activeSection === link.id;
                             return (
-                                <Link
+                                <button
                                     key={link.id}
-                                    href={link.href}
-                                    onClick={() => handleLinkClick(link.id)}
-                                    className={`relative flex items-center rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5F467]/70 ${isActive
+                                    type="button"
+                                    onClick={() => scrollToSection(link.id)}
+                                    className={`relative flex items-center rounded-full border-0 px-4 py-1.5 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5F467]/70 ${isActive
                                             ? "bg-white/10 text-white shadow-inner"
-                                            : "text-zinc-400 hover:bg-white/[0.05] hover:text-white"
+                                            : "bg-transparent text-zinc-400 hover:bg-white/[0.05] hover:text-white"
                                         }`}
                                 >
                                     <span
@@ -119,24 +110,24 @@ export function Navbar() {
                                             }`}
                                     />
                                     <span>{link.label}</span>
-                                </Link>
+                                </button>
                             );
                         })}
                     </div>
 
                     {/* Right CTA & Mobile Menu Toggle */}
                     <div className="flex items-center gap-2">
-                        <Link
-                            href="#contact"
-                            onClick={() => handleLinkClick("contact")}
-                            className="group hidden items-center gap-1.5 rounded-full bg-[#C5F467] px-4 py-2 text-xs font-semibold text-black transition-all duration-200 hover:scale-[1.03] hover:shadow-[0_0_24px_rgba(197,244,103,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:inline-flex sm:text-sm"
+                        <button
+                            type="button"
+                            onClick={() => scrollToSection("contact")}
+                            className="group hidden items-center gap-1.5 rounded-full border-0 bg-[#C5F467] px-4 py-2 text-xs font-semibold text-black transition-all duration-200 hover:scale-[1.03] hover:shadow-[0_0_24px_rgba(197,244,103,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:inline-flex sm:text-sm"
                         >
                             <span>Let&apos;s talk</span>
                             <ArrowUpRight
                                 size={16}
                                 className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                             />
-                        </Link>
+                        </button>
 
                         <button
                             type="button"
@@ -152,18 +143,18 @@ export function Navbar() {
 
                 {/* Mobile Dropdown Panel */}
                 {mobileOpen && (
-                    <div className="mt-2 overflow-hidden rounded-2xl border border-white/10 bg-[#121212]/95 p-3 shadow-[0_16px_40px_rgba(0,0,0,0.7)] backdrop-blur-xl md:hidden">
+                    <div className="mt-2 overflow-hidden rounded-2xl border border-white/10 bg-[#121212]/95 p-3 shadow-[0_16px_40px_rgba(0,0,0,0.7)] backdrop-blur-xl md:hidden ">
                         <div className="flex flex-col gap-1">
                             {navLinks.map((link) => {
                                 const isActive = activeSection === link.id;
                                 return (
-                                    <Link
+                                    <button
                                         key={link.id}
-                                        href={link.href}
-                                        onClick={() => handleLinkClick(link.id)}
-                                        className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors ${isActive
+                                        type="button"
+                                        onClick={() => scrollToSection(link.id)}
+                                        className={`flex items-center justify-between rounded-xl border-0 px-4 py-3 text-left text-sm font-medium transition-colors ${isActive
                                                 ? "bg-white/10 text-white"
-                                                : "text-zinc-300 hover:bg-white/[0.05] hover:text-white"
+                                                : "bg-transparent text-zinc-300 hover:bg-white/[0.05] hover:text-white"
                                             }`}
                                     >
                                         <span>{link.label}</span>
@@ -171,19 +162,19 @@ export function Navbar() {
                                             className={`h-2 w-2 rounded-full transition-opacity ${isActive ? "bg-[#C5F467] opacity-100" : "opacity-0"
                                                 }`}
                                         />
-                                    </Link>
+                                    </button>
                                 );
                             })}
                         </div>
 
                         <div className="mt-3 border-t border-white/10 pt-3">
-                            <Link
-                                href="#contact"
-                                onClick={() => handleLinkClick("contact")}
-                                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#C5F467] px-4 py-3 text-sm font-semibold text-black transition-transform active:scale-[0.98]"
+                            <button
+                                type="button"
+                                onClick={() => scrollToSection("contact")}
+                                className="flex w-full items-center justify-center gap-2 rounded-xl border-0 bg-[#C5F467] px-4 py-3 text-sm font-semibold text-black transition-transform active:scale-[0.98]"
                             >
                                 Let&apos;s talk <ArrowUpRight size={16} />
-                            </Link>
+                            </button>
                         </div>
                     </div>
                 )}
